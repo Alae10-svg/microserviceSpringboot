@@ -70,7 +70,7 @@ public class ServiceImpl implements IService {
     public EntityModule saveModule(EntityModule module) {
         // 1. Préparation pour Hugging Face
         String modelId = "facebook/bart-large-cnn"; // Modèle de résumé
-        String token = "REMOVED_SECRET"; 
+        String token = System.getenv("HUGGING_FACE_TOKEN"); 
         Map<String, Object> payload = Map.of("inputs", "Summarize this module: " + module.getName());
 
         try {
